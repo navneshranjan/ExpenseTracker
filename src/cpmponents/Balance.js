@@ -1,5 +1,6 @@
 import React, { useContext } from "react";
 import { GlobalContext } from "../context/GlobalState";
+import currencyFormat from "./helper/currencyFormat";
 
 export const Balance = () => {
   const { transactions } = useContext(GlobalContext);
@@ -9,7 +10,7 @@ export const Balance = () => {
   return (
     <div>
       <h4>your Balance</h4>
-      <h1>${total}</h1>
+      <h1>{currencyFormat(total)}</h1>
     </div>
   );
 };
